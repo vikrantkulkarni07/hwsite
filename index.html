@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikrant Hardware | Buildverse-VK07</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#0a0f1c',
+                        },
+                        'electric-blue': '#00e5ff',
+                        'metallic-dark': '#1e293b',
+                        'metallic-light': '#334155',
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(0, 229, 255, 0.5)',
+                        'neon-strong': '0 0 20px rgba(0, 229, 255, 0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0f1c;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00e5ff;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #00e5ff;
+        }
+
+        /* Circuit Background Pattern */
+        .circuit-bg {
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+
+        /* Terminal Cursor Animation */
+        .terminal-cursor::after {
+            content: '█';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Note Dragging styles */
+        .sticky-note {
+            transition: transform 0.1s;
+            cursor: grab;
+        }
+        .sticky-note:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+            z-index: 50;
+        }
+        
+        /* Perspective for 3D elements */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-electric-blue selection:text-navy-900">
+
+    <nav class="fixed w-full z-50 glass border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-microchip text-electric-blue text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wider text-white">VIKRANT<span class="text-electric-blue">.HW</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#lab-scene" class="hover:text-electric-blue transition-colors px-3 py-2 rounded-md text-sm font-medium">Lab Scene</a>
+                        <a href="#projects" class="hover:text-electric-blue transition-colors px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                        <a href="#components" class="hover:text-electric-blue transition-colors px-3 py-2 rounded-md text-sm font-medium">Components</a>
+                        <a href="#about" class="hover:text-electric-blue transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="https://vikrantrk.netlify.app" target="_blank" class="text-electric-blue border border-electric-blue/50 hover:bg-electric-blue hover:text-navy-900 transition-all px-4 py-2 rounded-md text-sm font-medium">Main Portfolio</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden glass border-b border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#lab-scene" class="hover:text-electric-blue block px-3 py-2 rounded-md text-base font-medium">Lab Scene</a>
+                <a href="#projects" class="hover:text-electric-blue block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#components" class="hover:text-electric-blue block px-3 py-2 rounded-md text-base font-medium">Components</a>
+                <a href="https://vikrantrk.netlify.app" target="_blank" class="text-electric-blue block px-3 py-2 rounded-md text-base font-medium border border-electric-blue/30 mt-4 text-center">Back to Main Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="lab-scene" class="h-screen w-full relative overflow-hidden bg-navy-900 flex flex-col pt-16">
+        
+        <!-- Intro Overlay (Fades out when 'Enter Lab' is clicked) -->
+        <div id="intro-overlay" class="absolute inset-0 z-50 bg-navy-900 flex flex-col items-center justify-center transition-all duration-1000 circuit-bg backdrop-blur-xl">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy-900 via-transparent to-navy-900 pointer-events-none"></div>
+            <div class="z-10 text-center transform transition-transform duration-700 hover:scale-105">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-navy-800 border border-electric-blue/50 flex items-center justify-center shadow-neon-strong relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-electric-blue/10 group-hover:bg-electric-blue/20 transition-colors"></div>
+                    <i class="fa-solid fa-microchip text-5xl text-electric-blue drop-shadow-[0_0_10px_rgba(0,229,255,0.8)]"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-2 tracking-tight drop-shadow-2xl">
+                    Vikrant Hardware
+                </h1>
+                <p class="text-xl md:text-2xl text-electric-blue font-mono mb-8 opacity-90 tracking-widest">BUILDVERSE // VK07</p>
+                <button id="enter-lab-btn" class="relative group px-10 py-4 bg-navy-800 border border-electric-blue text-electric-blue font-bold rounded-lg overflow-hidden transition-all duration-300 hover:shadow-neon-strong">
+                    <div class="absolute inset-0 bg-electric-blue translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+                    <span class="relative z-10 flex items-center gap-3 group-hover:text-navy-900 transition-colors duration-300">
+                        ENTER LAB <i class="fa-solid fa-arrow-right-to-bracket text-xl"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- The Virtual Workspace -->
+        <div id="workspace-container" class="w-full h-full flex flex-col transform scale-95 opacity-0 transition-all duration-1000 ease-out relative">
+            
+            <!-- THE WALL (Top 55% of screen) -->
+            <div class="h-[55%] w-full relative circuit-bg bg-gradient-to-b from-[#0a0f1c] to-[#141e30] flex flex-col items-center z-10">
+                
+                <!-- Component Storage Rack (Top center) -->
+                <div class="w-[90%] max-w-4xl mt-6 md:mt-8 flex justify-center z-20 perspective-1000">
+                    <div class="bg-[#1e293b] border-[3px] border-[#0a0f1c] rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.8)] p-2 grid grid-cols-4 md:grid-cols-8 gap-2 w-full relative transform rotateX-[5deg]">
+                        <!-- Rack Label -->
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#0a0f1c] px-4 py-0.5 text-[8px] md:text-[10px] text-electric-blue font-mono border border-electric-blue/40 rounded shadow-neon tracking-widest z-10">INVENTORY_CABINET</div>
+                        
+                        <!-- Storage Bins -->
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-microchip text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">MCU</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-satellite-dish text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">SENSORS</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-gear text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">MOTORS</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-lightbulb text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">LEDS</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-plug text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">WIRES</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-car-battery text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">POWER</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-wifi text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">COMMS</div>
+                        </div>
+                        <div class="bg-[#0f172a] border-b-[6px] border-[#334155] rounded h-10 md:h-14 flex items-center justify-center relative overflow-hidden group hover:border-electric-blue cursor-help transition-colors shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)]">
+                            <i class="fa-solid fa-wave-square text-gray-600 group-hover:text-electric-blue transition-colors text-lg md:text-xl transform group-hover:scale-110"></i>
+                            <div class="absolute bottom-0 text-[5px] md:text-[7px] text-gray-500 font-mono font-bold bg-[#0a0f1c] w-full text-center py-[1px]">PASSIVES</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Wall Boards (Spaced out to the far left and right) -->
+                <div class="absolute bottom-8 md:bottom-12 w-full max-w-7xl mx-auto flex justify-between px-4 md:px-16 z-20">
+                    
+                    <!-- Left: Whiteboard -->
+                    <div id="btn-open-whiteboard" class="group relative w-36 h-24 md:w-56 md:h-36 bg-[#f1f5f9] rounded-md border-4 border-gray-300 shadow-[0_15px_30px_-5px_rgba(0,0,0,0.6)] cursor-pointer hover:scale-105 transition-transform duration-300 flex flex-col">
+                        <div class="flex-1 border border-gray-200 m-1 bg-white relative">
+                            <div class="absolute top-2 left-2 w-12 h-0.5 bg-blue-400/40 rotate-[-5deg]"></div>
+                            <div class="absolute top-4 left-2 w-16 h-0.5 bg-gray-400/40"></div>
+                        </div>
+                        <div class="h-3 w-full bg-gray-400 rounded-b flex items-center px-2">
+                            <div class="w-5 h-1 bg-red-500 rounded-full shadow-sm"></div>
+                        </div>
+                        <div class="absolute inset-0 bg-navy-900/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded backdrop-blur-[2px]">
+                            <span class="text-electric-blue font-bold text-[10px] md:text-xs tracking-widest border border-electric-blue px-2 py-1 rounded">OPEN BOARD</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Redboard -->
+                    <div id="btn-open-redboard" class="group relative w-36 h-24 md:w-56 md:h-36 bg-[#8b0000] rounded-md border-[6px] border-[#2A1F1D] shadow-[0_15px_30px_-5px_rgba(0,0,0,0.6)] cursor-pointer hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <div class="absolute top-2 left-3 w-6 h-6 md:w-8 md:h-8 bg-yellow-300 rotate-6 shadow-md"><div class="w-1.5 h-1.5 bg-red-600 rounded-full mx-auto mt-0.5 shadow-inner"></div></div>
+                        <div class="absolute bottom-3 right-4 w-5 h-5 md:w-7 md:h-7 bg-blue-300 -rotate-12 shadow-md"><div class="w-1.5 h-1.5 bg-red-600 rounded-full mx-auto mt-0.5 shadow-inner"></div></div>
+                        <div class="absolute top-4 right-8 w-4 h-4 md:w-6 md:h-6 bg-pink-300 rotate-12 shadow-md"><div class="w-1.5 h-1.5 bg-red-600 rounded-full mx-auto mt-0.5 shadow-inner"></div></div>
+                        <div class="absolute inset-0 bg-navy-900/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded z-10 backdrop-blur-[2px]">
+                            <span class="text-electric-blue font-bold text-[10px] md:text-xs tracking-widest border border-electric-blue px-2 py-1 rounded">TASKS</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- THE DESK (Bottom 45% of screen) -->
+            <div class="h-[45%] w-full flex flex-col relative z-30">
+                
+                <!-- LED Backlight on the desk edge -->
+                <div class="w-full h-1 bg-electric-blue/40 shadow-[0_0_20px_5px_rgba(0,229,255,0.2)] relative z-20"></div>
+                
+                <!-- Desk Surface Area -->
+                <div class="flex-1 w-full bg-gradient-to-b from-[#1e293b] to-[#0f172a] border-t border-gray-600 shadow-[inset_0_20px_40px_rgba(0,0,0,0.5)] relative perspective-1000 overflow-hidden">
+                    
+                    <!-- LEFT CORNER: Hardware Workspace -->
+                    <div class="absolute left-0 bottom-0 w-[50%] h-full flex flex-col justify-end items-start pl-2 md:pl-16 pb-4 md:pb-8 z-20">
+                        <!-- Anti-Static Desk Mat (Left Side Only) -->
+                        <div class="absolute bottom-2 md:bottom-6 left-2 md:left-12 w-[90%] md:w-[85%] h-[75%] bg-[#0a0f1c] rounded-xl border-2 border-gray-700 shadow-[inset_0_0_20px_rgba(0,0,0,0.8)] opacity-90 transform rotateX-[12deg] origin-bottom z-10" style="background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                        <!-- Hardware Tools on Mat -->
+                        <div class="relative z-30 flex items-end justify-around w-[90%] md:w-[85%] ml-2 md:ml-12 pb-2 md:pb-6 gap-2 md:gap-6 pointer-events-none">
+                            
+                            <!-- Soldering Station (Left) -->
+                            <div class="hidden md:flex flex-col items-center pointer-events-auto cursor-help group hover:-translate-y-2 transition-transform">
+                                <div class="w-16 h-12 bg-gray-800 rounded-lg border-2 border-gray-600 shadow-2xl p-1 relative z-10 flex flex-col justify-between">
+                                    <div class="flex justify-between items-center w-full">
+                                        <div class="w-6 bg-black rounded text-[7px] text-red-500 font-mono text-center">350°</div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_5px_red]"></div>
+                                    </div>
+                                    <div class="w-8 h-0.5 bg-gray-600 rounded-full mx-auto"></div>
+                                </div>
+                                <!-- Iron Base -->
+                                <div class="w-10 h-16 border-r-4 border-b-4 border-gray-500 rounded-br-2xl transform -translate-y-4 translate-x-4 opacity-70"></div>
+                                <span class="absolute -bottom-6 text-[10px] text-gray-400 opacity-0 group-hover:opacity-100 font-mono font-bold bg-navy-900 px-2 py-1 rounded">Soldering Station</span>
+                            </div>
+
+                            <!-- Breadboard & ESP32 (Center-Left) -->
+                            <div class="flex flex-col items-center pointer-events-auto cursor-help group hover:-translate-y-2 transition-transform shadow-xl">
+                                <div class="w-24 md:w-36 h-14 md:h-20 bg-white rounded border border-gray-300 relative flex flex-col justify-between py-1 px-2">
+                                    <div class="w-full h-0.5 bg-red-400 opacity-60"></div>
+                                    <!-- Jumper Wires simulation -->
+                                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path d="M 20 40 Q 50 10 70 60" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M 30 70 Q 50 80 80 30" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M 10 50 Q 30 70 50 20" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <!-- Tiny ESP32/Dev Board on breadboard -->
+                                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-10 md:w-14 h-6 md:h-10 bg-[#1e293b] rounded-sm border border-gray-700 flex items-center justify-center shadow-lg">
+                                        <div class="w-4 h-4 bg-gray-900 rounded-sm"></div>
+                                    </div>
+                                    <div class="w-full h-0.5 bg-blue-400 opacity-60"></div>
+                                </div>
+                                <span class="absolute -bottom-6 text-[10px] text-gray-400 opacity-0 group-hover:opacity-100 font-mono font-bold bg-navy-900 px-2 py-1 rounded">Dev Breadboard</span>
+                            </div>
+
+                            <!-- Multimeter (Right) -->
+                            <div class="hidden sm:flex flex-col items-center pointer-events-auto cursor-help group hover:-translate-y-2 transition-transform">
+                                <div class="w-16 md:w-20 h-24 md:h-28 bg-yellow-500 rounded-lg border-4 border-gray-800 p-1.5 shadow-2xl flex flex-col items-center relative z-10">
+                                    <div class="w-full h-6 bg-[#9ca3af] rounded inset-shadow border border-gray-700 flex justify-end items-center px-1 mb-2">
+                                        <span class="font-mono text-[10px] md:text-xs font-black text-gray-900">3.3V</span>
+                                    </div>
+                                    <!-- Dial -->
+                                    <div class="w-8 h-8 rounded-full bg-gray-800 border-2 border-gray-700 flex items-center justify-center relative mt-1">
+                                        <div class="w-1 h-3 bg-white rounded-full absolute top-1"></div>
+                                    </div>
+                                    <!-- Probes -->
+                                    <div class="flex gap-2 mt-auto mb-1">
+                                        <div class="w-2.5 h-2.5 bg-black rounded-full border border-gray-700 relative"><div class="absolute -top-6 left-1 w-0.5 h-6 bg-black opacity-50"></div></div>
+                                        <div class="w-2.5 h-2.5 bg-red-600 rounded-full border border-gray-700 relative"><div class="absolute -top-8 left-1 w-0.5 h-8 bg-red-600 opacity-50"></div></div>
+                                    </div>
+                                </div>
+                                <span class="absolute -bottom-6 text-[10px] text-gray-400 opacity-0 group-hover:opacity-100 font-mono font-bold bg-navy-900 px-2 py-1 rounded z-50">Multimeter</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RIGHT CORNER: PC Station -->
+                    <div class="absolute right-0 bottom-0 w-[50%] h-full flex flex-col items-center justify-end pr-2 md:pr-12 pb-1 z-30 pointer-events-none translate-y-3">
+                        
+                        <div class="pointer-events-auto flex flex-col items-center w-full max-w-[200px] md:max-w-[280px]">
+                            <!-- Monitor -->
+                            <a href="#projects" class="relative group block transform transition-transform duration-300 hover:scale-[1.02]">
+                                <div class="w-[120px] sm:w-[160px] md:w-[200px] lg:w-[240px] h-[80px] sm:h-[100px] md:h-[130px] lg:h-[150px] bg-[#111827] rounded-lg border-[2px] md:border-[3px] border-gray-700 shadow-[0_15px_30px_rgba(0,0,0,0.8)] p-1 md:p-1.5 relative z-20 flex flex-col">
+                                    <div class="w-full h-full bg-[#050a15] rounded border border-electric-blue/20 overflow-hidden relative p-1 md:p-2 font-mono text-[5px] sm:text-[6px] md:text-[8px] shadow-[inset_0_0_10px_rgba(0,229,255,0.05)] group-hover:shadow-[inset_0_0_20px_rgba(0,229,255,0.15)] transition-shadow">
+                                        <!-- Top Bar -->
+                                        <div class="flex gap-1 mb-1 border-b border-white/10 pb-0.5">
+                                            <div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-red-500"></div>
+                                            <div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-yellow-500"></div>
+                                            <div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-green-500"></div>
+                                            <span class="ml-1 text-gray-500 text-[4px] md:text-[6px] tracking-wider hidden sm:block">user@buildverse</span>
+                                        </div>
+                                        <div class="text-green-400 font-bold mb-0.5">> ./start_lab.sh</div>
+                                        <div class="text-gray-300 terminal-text flex-1 overflow-hidden terminal-cursor leading-tight" id="terminal-typing"></div>
+                                        
+                                        <!-- Screen Glare -->
+                                        <div class="absolute inset-0 bg-gradient-to-bl from-white/5 via-transparent to-transparent pointer-events-none transform -skew-x-12 translate-x-1/3"></div>
+                                        <div class="absolute bottom-0.5 right-1 text-electric-blue opacity-0 group-hover:opacity-100 transition-opacity text-[5px] md:text-[6px] font-bold tracking-widest animate-pulse">VIEW PROJECTS</div>
+                                    </div>
+                                </div>
+                                <!-- Stand Neck -->
+                                <div class="w-4 md:w-6 h-3 md:h-5 bg-gradient-to-b from-gray-700 to-gray-900 mx-auto border-x border-gray-600 relative z-10 shadow-inner"></div>
+                                <!-- Stand Base -->
+                                <div class="w-14 md:w-20 h-1 md:h-1.5 bg-gradient-to-r from-gray-500 via-gray-400 to-gray-500 mx-auto rounded-t-sm shadow-[0_5px_15px_rgba(0,0,0,0.8)] relative border-t border-white/20"></div>
+                            </a>
+                            
+                            <!-- Keyboard & Mouse -->
+                            <div class="flex gap-1 md:gap-3 items-center mt-1.5 md:mt-2 z-30 transform perspective-500 rotateX-[15deg]">
+                                <!-- Keyboard -->
+                                <div class="w-20 sm:w-28 md:w-36 h-4 md:h-6 bg-[#1a2333] rounded shadow-[0_5px_10px_rgba(0,0,0,0.8)] border-t border-gray-500 p-0.5 flex flex-col justify-evenly">
+                                    <div class="w-full h-px md:h-0.5 bg-black/60 rounded-full"></div>
+                                    <div class="w-[98%] h-px md:h-0.5 bg-black/60 rounded-full mx-auto"></div>
+                                    <div class="w-[95%] h-px md:h-0.5 bg-black/60 rounded-full mx-auto"></div>
+                                    <div class="w-1/3 h-px md:h-0.5 bg-black/60 rounded-full mx-auto"></div>
+                                </div>
+                                <!-- Mouse -->
+                                <div class="w-3 md:w-4 h-4 md:h-6 bg-[#1a2333] rounded-full shadow-[0_5px_10px_rgba(0,0,0,0.8)] border-t border-gray-500 relative">
+                                    <div class="absolute bottom-0 w-full h-0.5 bg-red-500/30 blur-[1px] rounded-full"></div>
+                                    <div class="absolute top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-1.5 bg-black/50 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Thick Desk Front Edge -->
+                <div class="w-full h-6 md:h-10 bg-[#050810] border-t border-gray-700/50 shadow-[0_-5px_15px_rgba(0,0,0,0.6)] relative z-40 flex items-center justify-center">
+                    <div class="w-48 h-1 bg-gray-800/50 rounded-full"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 relative z-20 bg-navy-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Engineering Projects</h2>
+                <div class="h-1 w-24 bg-electric-blue mx-auto rounded-full shadow-neon"></div>
+                <p class="mt-4 text-gray-400 font-mono">Select a prototype to view specifications.</p>
+            </div>
+
+            <!-- Project Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: TarangSetu -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=TarangSetu" alt="TarangSetu" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-tower-broadcast text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Wireless / Embedded</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">TarangSetu</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Wireless Communication STEM Kit and hackathon-winning engineering project.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">RF Modules</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Embedded C</span>
+                        </div>
+                        <button onclick="openProjectModal('tarangsetu')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Obstacle Avoider -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Obstacle+Avoider" alt="Obstacle Avoider" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-robot text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Robotics</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Obstacle Avoider</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">4-wheel autonomous robot detecting and avoiding physical obstacles in real time.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Ultrasonic</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Motors</span>
+                        </div>
+                        <button onclick="openProjectModal('obstacle_avoider')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 3: IoT Patient Monitoring -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=IoT+Patient+Monitor" alt="Patient Monitor" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-heart-pulse text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">IoT / Cloud</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">IoT Patient Monitor</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Remote patient monitoring system sending health vitals to cloud dashboard.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">ESP32</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Cloud API</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Sensors</span>
+                        </div>
+                        <button onclick="openProjectModal('patient_monitor')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Radar Visualization -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Radar+Visualization" alt="Radar System" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-satellite-dish text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Embedded + Vis</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Radar Visualization</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Real-time radar style environment scanning system with visual feedback.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Processing</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Servo</span>
+                        </div>
+                        <button onclick="openProjectModal('radar_vis')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 5: Security System -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Security+System" alt="Security Lock" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Automation</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Security System</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Password-protected keypad security lock with servo actuation.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Keypad</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">LCD</span>
+                        </div>
+                        <button onclick="openProjectModal('security_sys')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 6: Attendance System -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Attendance+System" alt="Attendance RFID" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Embedded / RFID</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Attendance Monitor</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Smart attendance marking system using RFID authentication.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">ESP32</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">RFID</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Buzzer</span>
+                        </div>
+                        <button onclick="openProjectModal('attendance_sys')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Project 7: ESP32 Rover -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=ESP32+Rover" alt="Web Rover" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">IoT Robotics</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">ESP32 Web Rover</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Mobile browser-controlled rover with custom web UI and live telemetry.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">ESP32</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">HTML/JS</span>
+                        </div>
+                        <button onclick="openProjectModal('web_rover')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 8: Mobile LED -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Mobile+LED" alt="LED Controller" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">IoT</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Mobile LED Controller</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Control hardware LEDs wirelessly directly from a mobile smartphone.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">ESP32</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Web Socket</span>
+                        </div>
+                        <button onclick="openProjectModal('mobile_led')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 9: Roborace -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Roborace" alt="Roborace" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-flag-checkered text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Robotics</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Roborace Bot</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">High-speed robotics race project built for competitive track navigation.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">High-RPM Motors</span>
+                        </div>
+                        <button onclick="openProjectModal('roborace')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 10: Line Follower -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/600x400/0f172a/00e5ff?text=Line+Follower" alt="Line Follower" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-road text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Robotics</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Line Follower</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Robot designed to accurately follow predefined paths using IR arrays.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">IR Sensors</span>
+                        </div>
+                        <button onclick="openProjectModal('line_follower')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 11: Auto Parking -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 hover:shadow-neon flex flex-col lg:col-span-2">
+                    <div class="h-48 relative overflow-hidden bg-navy-800 border-b border-white/10">
+                        <img src="https://placehold.co/1200x400/0f172a/00e5ff?text=Auto+Parking" alt="Auto Parking" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-square-parking text-xl text-electric-blue drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-mono text-electric-blue border border-electric-blue/30 px-2 py-1 rounded w-max">Robotics</span>
+                        <h3 class="text-xl font-bold text-white mt-4 mb-2">Autonomous Parking Bot</h3>
+                        <p class="text-gray-400 text-sm mb-4 flex-1">Advanced robotic system capable of executing autonomous parallel parking logic using spatial sensors.</p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Spatial Sensors</span>
+                            <span class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-300">Algorithms</span>
+                        </div>
+                        <button onclick="openProjectModal('auto_parking')" class="text-electric-blue text-sm font-semibold hover:underline flex items-center gap-2 mt-auto cursor-pointer">View Details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="components" class="py-20 bg-navy-800 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">Lab Components Inventory</h2>
+                <div class="h-1 w-16 bg-electric-blue mx-auto rounded-full"></div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-microchip text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">Arduino Uno</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-wifi text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">ESP32</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-id-badge text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">RFID RC522</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-satellite-dish text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">Ultrasonic HC-SR04</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-gear text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">Servo Motors</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-car-battery text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">DC Motors</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-eye text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">IR Sensors</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-plug text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">Breadboards</span>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-lg flex flex-col items-center gap-2 hover:border-electric-blue transition-colors cursor-default">
+                    <i class="fa-solid fa-fire-burner text-2xl text-gray-400"></i><span class="text-sm font-mono text-gray-300">Soldering Tools</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-navy-900 border-t border-white/5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0wIDIwaDQwTTEwIDB2NDBNMzAgMHY0MCIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=')] opacity-50"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <i class="fa-solid fa-flask text-4xl text-electric-blue mb-6"></i>
+            <h2 class="text-3xl font-bold text-white mb-6">About the Lab</h2>
+            <p class="text-xl text-gray-400 font-light leading-relaxed">
+                "This lab is where engineering ideas are transformed into working prototypes."
+            </p>
+            <p class="mt-6 text-sm font-mono text-gray-500">System.out.println("Building the future, one circuit at a time.");</p>
+        </div>
+    </section>
+
+    <footer class="bg-[#050A15] py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-electric-blue"></i>
+                <span class="font-bold text-white tracking-wider">VIKRANT<span class="text-electric-blue">.HW</span></span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#github-placeholder" class="text-gray-400 hover:text-white transition-colors text-2xl"><i class="fa-brands fa-github"></i></a>
+                <a href="#contact-placeholder" class="text-gray-400 hover:text-white transition-colors text-2xl"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            <a href="https://vikrantrk.netlify.app" target="_blank" class="text-sm font-mono text-electric-blue hover:underline">
+                <i class="fa-solid fa-arrow-left mr-2"></i>Back to Main Portfolio
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    
+    <!-- Whiteboard Modal -->
+    <div id="whiteboard-modal" class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity duration-300 opacity-0">
+        <div class="bg-white w-full max-w-5xl h-[80vh] rounded-lg shadow-2xl relative flex flex-col transform scale-95 transition-transform duration-300" id="whiteboard-content">
+            <div class="flex justify-between items-center p-4 border-b border-gray-300 bg-gray-100 rounded-t-lg">
+                <h3 class="text-gray-800 font-bold font-mono"><i class="fa-solid fa-pen-nib mr-2"></i> Lab Whiteboard</h3>
+                <div class="flex gap-4">
+                    <button id="clear-board" class="text-red-600 hover:bg-red-100 px-3 py-1 rounded text-sm font-bold border border-red-200 transition-colors">Clear</button>
+                    <button id="close-whiteboard" class="text-gray-500 hover:text-gray-800 text-xl"><i class="fa-solid fa-times"></i></button>
+                </div>
+            </div>
+            <div class="flex-1 relative bg-white cursor-crosshair overflow-hidden rounded-b-lg">
+                <canvas id="drawing-canvas" class="absolute inset-0 w-full h-full"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Redboard Modal -->
+    <div id="redboard-modal" class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center backdrop-blur-sm p-4 transition-opacity duration-300 opacity-0">
+        <div class="bg-[#8b0000] w-full max-w-5xl h-[80vh] rounded-lg shadow-[inset_0_0_50px_rgba(0,0,0,0.8)] relative border-[12px] border-[#2A1F1D] transform scale-95 transition-transform duration-300 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjOGIwMDAwIj48L3JlY3Q+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM1YzAwMDAiPjwvcmVjdD4KPC9zdmc+')] overflow-hidden" id="redboard-content">
+            
+            <div class="absolute top-4 right-4 z-50">
+                <button id="close-redboard" class="bg-black/50 hover:bg-black text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-lg border border-white/20"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="absolute top-6 left-1/2 transform -translate-x-1/2 bg-white/10 px-6 py-2 rounded shadow-sm border border-white/20 backdrop-blur-md">
+                <h3 class="text-white font-mono font-bold tracking-widest text-center">PROJECT TASKS</h3>
+            </div>
+
+            <!-- Sticky Notes Container -->
+            <div id="notes-container" class="absolute inset-0 pt-24 p-8">
+                <!-- Notes will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="project-details-modal" class="fixed inset-0 z-[110] bg-navy-900/95 hidden flex items-center justify-center backdrop-blur-md p-2 sm:p-4 transition-opacity duration-300 opacity-0">
+        <div class="bg-navy-800 w-full max-w-5xl max-h-[95vh] rounded-xl shadow-[0_0_50px_rgba(0,229,255,0.15)] border border-white/10 relative transform scale-95 transition-transform duration-300 flex flex-col overflow-hidden" id="project-details-content">
+            
+            <!-- Close Button (Safely pinned inside) -->
+            <div class="absolute top-3 right-3 md:top-6 md:right-6 z-50">
+                <button id="close-project-modal" class="bg-red-600 hover:bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-lg border border-red-400">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="p-4 md:p-8 pt-16 md:pt-16 flex-1 overflow-y-auto custom-scrollbar">
+                <!-- Header -->
+                <div class="border-l-4 border-electric-blue pl-4 mb-8">
+                    <span id="pd-category" class="text-electric-blue font-mono text-xs md:text-sm tracking-widest border border-electric-blue/30 px-2 py-1 rounded">Category</span>
+                    <h2 id="pd-title" class="text-2xl md:text-5xl font-bold text-white mt-4">Project Title</h2>
+                </div>
+
+                <!-- 2 Image Placeholders -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="aspect-video bg-navy-900 rounded-lg border border-white/5 overflow-hidden group shadow-inner relative">
+                        <img id="pd-img-1" src="" alt="Project Image 1" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute bottom-2 left-2 bg-navy-900/80 text-[10px] text-gray-400 font-mono px-2 py-1 rounded backdrop-blur-sm shadow">IMAGE_01</div>
+                    </div>
+                    <div class="aspect-video bg-navy-900 rounded-lg border border-white/5 overflow-hidden group shadow-inner relative">
+                        <img id="pd-img-2" src="" alt="Project Image 2" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute bottom-2 left-2 bg-navy-900/80 text-[10px] text-gray-400 font-mono px-2 py-1 rounded backdrop-blur-sm shadow">IMAGE_02</div>
+                    </div>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Left: Description & Use Case -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-navy-900/50 p-6 rounded-lg border border-white/5">
+                            <h3 class="text-white font-bold text-xl mb-3 flex items-center gap-2"><i class="fa-solid fa-circle-info text-electric-blue"></i> Technical Description</h3>
+                            <p id="pd-desc" class="text-gray-300 leading-relaxed font-light">Description goes here...</p>
+                        </div>
+                        
+                        <div class="bg-navy-900/50 p-6 rounded-lg border border-white/5">
+                            <h3 class="text-white font-bold text-xl mb-3 flex items-center gap-2"><i class="fa-solid fa-bullseye text-electric-blue"></i> Practical Use Case</h3>
+                            <p id="pd-usecase" class="text-gray-300 leading-relaxed font-light">Use case goes here...</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Tech Specs -->
+                    <div class="space-y-6">
+                        <div class="bg-[#1e293b] p-5 rounded-lg border border-gray-700 shadow-inner">
+                            <h4 class="text-electric-blue font-mono font-bold text-sm mb-3 border-b border-gray-600 pb-2">HARDWARE USED</h4>
+                            <ul id="pd-hardware" class="text-gray-300 text-sm space-y-2 list-disc list-inside marker:text-gray-500"></ul>
+                        </div>
+                        
+                        <div class="bg-[#1e293b] p-5 rounded-lg border border-gray-700 shadow-inner">
+                            <h4 class="text-electric-blue font-mono font-bold text-sm mb-3 border-b border-gray-600 pb-2">SOFTWARE USED</h4>
+                            <ul id="pd-software" class="text-gray-300 text-sm space-y-2 list-disc list-inside marker:text-gray-500"></ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-navy-900 to-[#1e293b] p-5 rounded-lg border border-electric-blue/30 shadow-neon">
+                            <h4 class="text-white font-bold text-sm mb-3 flex items-center gap-2"><i class="fa-solid fa-chart-line text-electric-blue"></i> Key Metrics</h4>
+                            <ul id="pd-metrics" class="text-gray-300 text-sm space-y-2"></ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data Map
+        const projectDataMap = {
+            tarangsetu: {
+                title: "TarangSetu",
+                category: "Wireless / Embedded",
+                desc: "A custom-built Wireless Communication STEM Kit that won engineering hackathons. It simplifies complex RF communication concepts into an accessible learning platform for students and developers.",
+                usecase: "Used as an educational tool for STEM curriculums and a rapid prototyping board for engineers to test wireless topologies without complex messy breadboarding.",
+                hardware: ["Arduino Uno / Nano", "NRF24L01 Transceiver", "Custom PCB Array", "LED Indicators", "Pushbuttons", "Power Supply Module"],
+                software: ["Arduino IDE", "C/C++", "RF24 Library", "Serial Plotter Interface"],
+                metrics: ["100m+ Line-of-sight range", "Ultra-low latency packet tx", "Hackathon Winning Prototype"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=TarangSetu+Hardware+Setup",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=TarangSetu+Live+Testing"
+            },
+            obstacle_avoider: {
+                title: "Obstacle Avoider",
+                category: "Robotics",
+                desc: "An autonomous 4-wheel robotic vehicle that actively scans its environment to detect physical obstacles and intelligently recalculates its path in real-time to avoid collisions.",
+                usecase: "Forms the foundational navigation logic for autonomous warehouse robots, automated cleaning robots (like Roombas), and basic ADAS systems.",
+                hardware: ["Arduino Uno", "HC-SR04 Ultrasonic", "L298N Motor Driver", "4x DC Gear Motors", "Robot Chassis", "Li-ion Battery Pack"],
+                software: ["Arduino IDE", "Embedded C", "Custom Navigation Logic"],
+                metrics: ["<50ms Sensor Polling Rate", "360-degree rotation logic", "Real-time dynamic pathing"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Bot+Chassis+Top+View",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Bot+Navigating+Maze"
+            },
+            patient_monitor: {
+                title: "IoT Patient Monitor",
+                category: "IoT / Cloud",
+                desc: "A centralized health tracking system that captures patient vital signs using localized hardware sensors and pushes the encrypted data to a live cloud dashboard for remote viewing.",
+                usecase: "Crucial for remote healthcare, home-based elderly monitoring, and reducing hospital staff workload by automating vital check-ups.",
+                hardware: ["ESP32 Wi-Fi Module", "MAX30102 Pulse/Oximeter", "LM35 Temp Sensor", "OLED Display", "Connecting Wires"],
+                software: ["Arduino IDE", "Thingspeak / Blynk API", "C++", "WebSockets"],
+                metrics: ["Live Cloud Sync (~1s delay)", "Remote web dashboard", "99% Uptime Data Logging"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Patient+Hardware+Node",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Cloud+Dashboard+UI"
+            },
+            radar_vis: {
+                title: "Radar Visualization",
+                category: "Embedded + Vis",
+                desc: "A physical radar scanner that mechanically sweeps an area using ultrasonic waves, feeding distance data back to a PC to render a classic 'green-screen' sonar UI in real-time.",
+                usecase: "Security perimeter scanning, spatial awareness mapping for drones/bots, and a great demonstration of hardware-to-software serial communication.",
+                hardware: ["Arduino Uno", "HC-SR04 Ultrasonic", "SG90 Micro Servo", "Custom 3D Printed Mount"],
+                software: ["Processing IDE (UI/UX)", "Arduino IDE", "Serial Comm Protocol"],
+                metrics: ["180° Sweep Angle Range", "1cm to 40cm precise detection", "60 FPS UI Rendering"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Radar+Hardware+Mount",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Processing+Radar+Screen"
+            },
+            security_sys: {
+                title: "Security System",
+                category: "Automation",
+                desc: "A password-protected localized security system that actuates a physical locking mechanism only upon correct PIN entry, complete with strict audio-visual feedback loops.",
+                usecase: "Smart home security doors, locker access control, and physical vault mechanism prototyping.",
+                hardware: ["Arduino Uno", "4x4 Membrane Keypad", "Servo Motor (Lock Actuator)", "16x2 LCD Display", "Piezo Buzzer"],
+                software: ["Arduino IDE", "Keypad.h Library", "LiquidCrystal Library"],
+                metrics: ["4 to 8 digit code support", "Immediate physical actuation", "Anti-tamper audio alarm"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Keypad+Panel+View",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Servo+Lock+Mechanism"
+            },
+            attendance_sys: {
+                title: "Attendance Monitor",
+                category: "Embedded / RFID",
+                desc: "An automated logging system that reads unique RFID tags (ID cards) and marks attendance, sounding a confirmation beep and updating a localized or cloud-synced database.",
+                usecase: "Corporate office entry systems, school/college student automated attendance, and secure access logging.",
+                hardware: ["ESP32 / Arduino", "RC522 RFID Reader", "I2C OLED Display", "Active Buzzer", "Status LEDs"],
+                software: ["Arduino IDE", "MFRC522 Library", "EEPROM / SPIFFS Storage"],
+                metrics: ["<0.5s Tag Read Time", "100+ User ID Database Capacity", "Unique UID Tracking logic"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=RFID+Scanner+Module",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Attendance+Log+Screen"
+            },
+            web_rover: {
+                title: "ESP32 Web Rover",
+                category: "IoT Robotics",
+                desc: "A mobile robotic platform that hosts its own asynchronous web server, allowing users to drive and control the rover directly from their smartphone browser via a custom virtual joystick UI.",
+                usecase: "Remote area inspection, hazardous environment mapping, and acts as the foundation for FPV drone/rover systems.",
+                hardware: ["ESP32 Dev Board", "L298N Motor Driver", "4x DC Motors", "Mobile Power Bank/LiPo"],
+                software: ["HTML/CSS/JS (Frontend UI)", "C++ (Backend)", "WebSockets", "AsyncWebServer"],
+                metrics: ["Cross-platform mobile UI", "Ultra-low latency control", "Local network independence"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Web+Rover+Hardware",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Mobile+Browser+Controller"
+            },
+            mobile_led: {
+                title: "Mobile LED Controller",
+                category: "IoT",
+                desc: "A smart home lighting prototype that allows users to wirelessly toggle hardware LEDs or higher voltage appliances using a mobile app or a local web interface.",
+                usecase: "The foundation of modern smart home automation (like Philips Hue) and remote appliance power management.",
+                hardware: ["ESP32 Dev Board", "High-power LEDs / Relays", "Breadboard", "Jumper Wires"],
+                software: ["Arduino IDE", "Blynk IoT API", "Custom Web Server logic"],
+                metrics: ["Instant wireless actuation", "Expandable to 220V AC relays", "Scalable IoT architecture"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=LED+Circuit+Breadboard",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Smartphone+App+Toggle"
+            },
+            roborace: {
+                title: "Roborace Bot",
+                category: "Robotics",
+                desc: "A strictly competitive, high-speed remote-controlled robot engineered for track racing, prioritizing maximum torque, traction, and structural integrity under stress.",
+                usecase: "Techfest competitions, demonstrating high-current motor control and structural mechanical dynamics.",
+                hardware: ["Arduino Nano", "High RPM/Torque Gear Motors", "Cytron / BTS7960 Driver", "Custom Race Chassis", "High-C LiPo Battery"],
+                software: ["Embedded C", "Radio Control Logic", "PWM Motor Tuning"],
+                metrics: ["High power-to-weight ratio", "Instant peak acceleration", "Robust crash-resistant design"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=High+Torque+Motors",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Roborace+Track+Testing"
+            },
+            line_follower: {
+                title: "Line Follower",
+                category: "Robotics",
+                desc: "A precision robot that utilizes an array of infrared sensors to continuously monitor and adjust its steering to perfectly track a high-contrast line on a flat surface.",
+                usecase: "Industrial AGVs (Automated Guided Vehicles) used in Amazon warehouses or automotive factories to transport parts along painted floor lines.",
+                hardware: ["Arduino Uno", "5-Channel IR Sensor Array", "L298N Motor Driver", "DC Motors", "Custom Chassis"],
+                software: ["C++", "PID Control Algorithm", "Sensor Calibration Logic"],
+                metrics: ["Smooth cornering via PID", "Zero-deviation path tracking", "Dynamic speed adjustment"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Underbelly+IR+Array",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Bot+On+Line+Track"
+            },
+            auto_parking: {
+                title: "Autonomous Parking Bot",
+                category: "Robotics",
+                desc: "An advanced robotic system that scans lateral distances to identify a valid parking space, calculates the required steering angles, and executes a perfect parallel park autonomously.",
+                usecase: "Prototyping modern vehicle ADAS capabilities (like Tesla Autopark or Ford Active Park Assist) on a smaller scale.",
+                hardware: ["Arduino Mega / Uno", "3x HC-SR04 Sensors", "Servo (Steering mechanism)", "DC Motor (Drive)", "Encoders (Orometry)"],
+                software: ["Embedded C", "Spatial Geometry Algorithms", "State Machine Logic"],
+                metrics: ["cm-level parking precision", "Multi-sensor fusion logic", "Active collision avoidance"],
+                img1: "https://placehold.co/600x400/0f172a/00e5ff?text=Side+Mounted+Sensors",
+                img2: "https://placehold.co/600x400/1e293b/00e5ff?text=Successful+Parallel+Park"
+            }
+        };
+
+        // Global Project Modal Function
+        window.openProjectModal = function(projectId) {
+            const data = projectDataMap[projectId];
+            if(!data) return;
+
+            // Populate Text
+            document.getElementById('pd-title').innerText = data.title;
+            document.getElementById('pd-category').innerText = data.category;
+            document.getElementById('pd-desc').innerText = data.desc;
+            document.getElementById('pd-usecase').innerText = data.usecase;
+            
+            // Populate Images
+            document.getElementById('pd-img-1').src = data.img1;
+            document.getElementById('pd-img-2').src = data.img2;
+
+            // Populate Lists
+            document.getElementById('pd-hardware').innerHTML = data.hardware.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('pd-software').innerHTML = data.software.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('pd-metrics').innerHTML = data.metrics.map(item => `<li class="flex items-center gap-2 text-electric-blue"><i class="fa-solid fa-check text-xs"></i> <span class="text-gray-300">${item}</span></li>`).join('');
+
+            // Show Modal
+            const modal = document.getElementById('project-details-modal');
+            const content = document.getElementById('project-details-content');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Mobile Menu Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 2. Lab Intro Transition Logic
+            const introOverlay = document.getElementById('intro-overlay');
+            const enterLabBtn = document.getElementById('enter-lab-btn');
+            const workspace = document.getElementById('workspace-container');
+
+            if (enterLabBtn && introOverlay && workspace) {
+                enterLabBtn.addEventListener('click', () => {
+                    // Fade out intro
+                    introOverlay.classList.add('opacity-0', 'pointer-events-none');
+                    
+                    // Bring workspace into view and scale up smoothly
+                    workspace.classList.remove('opacity-0', 'scale-95');
+                    workspace.classList.add('opacity-100', 'scale-100');
+                    
+                    // Scroll slightly down to center
+                    setTimeout(() => {
+                        const labScene = document.getElementById('lab-scene');
+                        if (labScene) {
+                            labScene.scrollIntoView({ behavior: 'smooth' });
+                        }
+                        startTerminalTyping(); // Start typing effect when screen is visible
+                    }, 600);
+                });
+            }
+
+            // 3. Terminal Typing Effect
+            function startTerminalTyping() {
+                const terminalText = document.getElementById('terminal-typing');
+                if (!terminalText || terminalText.getAttribute('data-typed') === 'true') return;
+                
+                terminalText.setAttribute('data-typed', 'true');
+                const text = "Initializing workspace...\nLoading hardware modules...\nMounting components...\nConnecting to server...\nSystem ready.\n>";
+                let i = 0;
+                
+                function typeWriter() {
+                    if (i < text.length) {
+                        terminalText.innerHTML += text.charAt(i) === '\n' ? '<br/>' : text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 40);
+                    }
+                }
+                setTimeout(typeWriter, 500);
+            }
+
+            // 4. Whiteboard Logic
+            const whiteboardModal = document.getElementById('whiteboard-modal');
+            const whiteboardContent = document.getElementById('whiteboard-content');
+            const btnOpenWhiteboard = document.getElementById('btn-open-whiteboard');
+            const btnCloseWhiteboard = document.getElementById('close-whiteboard');
+            const canvas = document.getElementById('drawing-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            
+            let isDrawing = false;
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                const parent = canvas.parentElement;
+                canvas.width = parent.clientWidth;
+                canvas.height = parent.clientHeight;
+                if(ctx) {
+                    ctx.lineCap = 'round';
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#1f2937'; // dark gray ink
+                }
+            }
+
+            if (btnOpenWhiteboard && whiteboardModal && canvas) {
+                btnOpenWhiteboard.addEventListener('click', () => {
+                    whiteboardModal.classList.remove('hidden');
+                    // Small delay to allow display:block to apply before animating opacity
+                    setTimeout(() => {
+                        whiteboardModal.classList.remove('opacity-0');
+                        whiteboardContent.classList.remove('scale-95');
+                        whiteboardContent.classList.add('scale-100');
+                        resizeCanvas();
+                    }, 10);
+                });
+
+                btnCloseWhiteboard.addEventListener('click', () => {
+                    whiteboardModal.classList.add('opacity-0');
+                    whiteboardContent.classList.remove('scale-100');
+                    whiteboardContent.classList.add('scale-95');
+                    setTimeout(() => {
+                        whiteboardModal.classList.add('hidden');
+                    }, 300); // match transition duration
+                });
+
+                // Window resize handler
+                window.addEventListener('resize', () => {
+                    if (!whiteboardModal.classList.contains('hidden')) {
+                        resizeCanvas();
+                    }
+                });
+
+                // Clear button
+                const btnClear = document.getElementById('clear-board');
+                if(btnClear) {
+                    btnClear.addEventListener('click', () => {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    });
+                }
+
+                // Drawing logic helper functions
+                function getPos(e) {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    return {
+                        x: clientX - rect.left,
+                        y: clientY - rect.top
+                    };
+                }
+
+                function startPosition(e) {
+                    isDrawing = true;
+                    draw(e);
+                }
+
+                function endPosition() {
+                    isDrawing = false;
+                    ctx.beginPath();
+                }
+
+                function draw(e) {
+                    if (!isDrawing) return;
+                    e.preventDefault(); // prevent scrolling while drawing
+                    const pos = getPos(e);
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(pos.x, pos.y);
+                }
+
+                // Mouse events
+                canvas.addEventListener('mousedown', startPosition);
+                canvas.addEventListener('mouseup', endPosition);
+                canvas.addEventListener('mouseout', endPosition);
+                canvas.addEventListener('mousemove', draw);
+
+                // Touch events
+                canvas.addEventListener('touchstart', startPosition, {passive: false});
+                canvas.addEventListener('touchend', endPosition);
+                canvas.addEventListener('touchmove', draw, {passive: false});
+            }
+
+            // 5. Redboard Logic
+            const redboardModal = document.getElementById('redboard-modal');
+            const redboardContent = document.getElementById('redboard-content');
+            const btnOpenRedboard = document.getElementById('btn-open-redboard');
+            const btnCloseRedboard = document.getElementById('close-redboard');
+            const notesContainer = document.getElementById('notes-container');
+
+            if (btnOpenRedboard && redboardModal) {
+                btnOpenRedboard.addEventListener('click', () => {
+                    redboardModal.classList.remove('hidden');
+                    setTimeout(() => {
+                        redboardModal.classList.remove('opacity-0');
+                        redboardContent.classList.remove('scale-95');
+                        redboardContent.classList.add('scale-100');
+                    }, 10);
+                });
+
+                btnCloseRedboard.addEventListener('click', () => {
+                    redboardModal.classList.add('opacity-0');
+                    redboardContent.classList.remove('scale-100');
+                    redboardContent.classList.add('scale-95');
+                    setTimeout(() => {
+                        redboardModal.classList.add('hidden');
+                    }, 300);
+                });
+
+                // Initialize Sticky Notes
+                const notesData = [
+                    { text: "Build Sensic-U PCB", color: "bg-yellow-200", top: "10%", left: "10%", rotate: "-2deg" },
+                    { text: "Improve ESP32 Rover Web UI", color: "bg-blue-200", top: "40%", left: "20%", rotate: "3deg" },
+                    { text: "TarangSetu V2 Docs", color: "bg-pink-200", top: "15%", left: "60%", rotate: "5deg" },
+                    { text: "Order new IR sensors", color: "bg-green-200", top: "50%", left: "70%", rotate: "-4deg" }
+                ];
+
+                notesData.forEach((note, index) => {
+                    const noteEl = document.createElement('div');
+                    noteEl.className = `sticky-note absolute w-40 h-40 ${note.color} p-4 shadow-lg flex flex-col`;
+                    noteEl.style.top = note.top;
+                    noteEl.style.left = note.left;
+                    noteEl.style.transform = `rotate(${note.rotate})`;
+                    
+                    noteEl.innerHTML = `
+                        <div class="w-full flex justify-center mb-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full shadow-sm border border-red-700"></div>
+                        </div>
+                        <textarea class="w-full h-full bg-transparent resize-none outline-none font-mono text-gray-800 text-sm overflow-hidden text-center" spellcheck="false">${note.text}</textarea>
+                    `;
+                    
+                    notesContainer.appendChild(noteEl);
+
+                    // Basic Drag implementation for notes
+                    let isDragging = false;
+                    let currentX;
+                    let currentY;
+                    let initialX;
+                    let initialY;
+                    let xOffset = 0;
+                    let yOffset = 0;
+
+                    noteEl.addEventListener('mousedown', dragStart);
+                    document.addEventListener('mouseup', dragEnd);
+                    document.addEventListener('mousemove', drag);
+                    
+                    // Touch support for drag
+                    noteEl.addEventListener('touchstart', dragStart, {passive: false});
+                    document.addEventListener('touchend', dragEnd);
+                    document.addEventListener('touchmove', drag, {passive: false});
+
+                    function dragStart(e) {
+                        // Don't drag if clicking inside textarea to allow text selection
+                        if(e.target.tagName.toLowerCase() === 'textarea') return;
+                        
+                        // Bring to front
+                        document.querySelectorAll('.sticky-note').forEach(n => n.style.zIndex = '1');
+                        noteEl.style.zIndex = '50';
+
+                        if (e.type === "touchstart") {
+                            initialX = e.touches[0].clientX - xOffset;
+                            initialY = e.touches[0].clientY - yOffset;
+                        } else {
+                            initialX = e.clientX - xOffset;
+                            initialY = e.clientY - yOffset;
+                        }
+                        isDragging = true;
+                    }
+
+                    function dragEnd(e) {
+                        initialX = currentX;
+                        initialY = currentY;
+                        isDragging = false;
+                    }
+
+                    function drag(e) {
+                        if (isDragging) {
+                            e.preventDefault();
+                            if (e.type === "touchmove") {
+                                currentX = e.touches[0].clientX - initialX;
+                                currentY = e.touches[0].clientY - initialY;
+                            } else {
+                                currentX = e.clientX - initialX;
+                                currentY = e.clientY - initialY;
+                            }
+                            xOffset = currentX;
+                            yOffset = currentY;
+                            
+                            // Maintain original rotation while moving
+                        noteEl.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${note.rotate})`;
+                    }
+                }
+            });
+        }
+
+        // Close Project Modal Logic
+        const projectModal = document.getElementById('project-details-modal');
+        const projectContent = document.getElementById('project-details-content');
+            const closeProjectBtn = document.getElementById('close-project-modal');
+
+            if(closeProjectBtn && projectModal) {
+                closeProjectBtn.addEventListener('click', () => {
+                    projectModal.classList.add('opacity-0');
+                    projectContent.classList.remove('scale-100');
+                    projectContent.classList.add('scale-95');
+                    setTimeout(() => {
+                        projectModal.classList.add('hidden');
+                    }, 300);
+                });
+            }
+
+            // Close modals if clicking outside content
+            window.addEventListener('click', (e) => {
+                if (e.target === whiteboardModal) btnCloseWhiteboard.click();
+                if (e.target === redboardModal) btnCloseRedboard.click();
+                if (e.target === projectModal) closeProjectBtn.click();
+            });
+
+        });
+    </script>
+</body>
+</html>
